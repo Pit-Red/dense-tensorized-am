@@ -1,0 +1,20 @@
+# chi_max = 1000 at beta = 0.25, otherwise identical to the chi = 800 file;
+# same name and model, so the same hash and experiment.
+# Measured at chi 800 (80 cores): 74-91 GB peak, 8-10 h at K >= 4000.
+# chi 1000 should need ~1.6x the memory (~140 GB) and ~2x the time; submit with
+#   bash cluster/slurm/submit.sh configs/gen_paper_mnist_large_chi1000.yaml \
+#       -n 25 -c 96 -m 2G -t 1-12:00:00
+name: gen_paper_mnist_large
+data: {source: mnist, n_neurons: 784, train_split: train, heldout_split: test}
+model: {type: energy_mps, ordering: snake_column, n_sweeps: 20,
+        weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.25]
+  n_patterns: [1000, 2000, 4000, 6000, 8000]
+  chi_maxs: [1000]
+  cutoffs: [1.0e-5]
+  seeds: [0, 1, 2, 3, 4]
+  checkpoint_seeds: [0]    # seed 0 saved for the landscape shift (~3-4 GB each)

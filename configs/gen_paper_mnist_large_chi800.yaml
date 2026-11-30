@@ -1,0 +1,23 @@
+# chi_max = 800 for gen_paper_mnist_large at one beta: the grid is a full
+# product, and chi = 800 at all three betas costs ~20k core-hours. Same name
+# and model as gen_paper_mnist_large.yaml, so the same hash: these runs land
+# in that experiment and every notebook loading it sees them.
+#
+# Measured at chi 400 (16 cores): 26 GB peak, ~1 h at K = 8000. chi 800 is
+# ~4x the memory of the first stage (~90-105 GB) and ~2-5 h; submit with
+#   bash cluster/slurm/submit.sh configs/gen_paper_mnist_large_chi800.yaml \
+#       -n 25 -c 80 -m 2G -t 08:00:00
+name: gen_paper_mnist_large
+data: {source: mnist, n_neurons: 784, train_split: train, heldout_split: test}
+model: {type: energy_mps, ordering: snake_column, n_sweeps: 20,
+        weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.25]
+  n_patterns: [1000, 2000, 4000, 6000, 8000]
+  chi_maxs: [800]
+  cutoffs: [1.0e-5]
+  seeds: [0, 1, 2, 3, 4]
+  checkpoint_seeds: []     # no MPS saved; notebooks rebuild one on demand

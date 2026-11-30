@@ -1,0 +1,28 @@
+# Circle-energy twin of gen_paper_mnist_large.yaml: same grid, seeds, chain
+# order and construction, same BINARY memories and binary starts, so every
+# point builds the identical train its binary twin did and descends from the
+# identical noise. Only the reading differs: grey states through
+# (cos theta, sin theta) [Stoudenmire & Schwab 2016].
+# Dense twin: gen_paper_circle_large_dense.yaml.
+#
+# Differences from the binary config: precision_recall is off (the feature
+# net needs binary images, config.py refuses it), max_sweeps 100 (circle
+# coordinate ascent converges more slowly near the transition) and
+# memory_tol 0.005 (cosine >= 0.99 marks a minimum as a stored digit).
+#
+# Sizing: build as the binary twin (~19.5 GB peak at chi 400),
+# descent up to ~3x longer. Submit with -n 50 -c 32 -m 2G -t 12:00:00.
+name: gen_paper_circle_large
+data: {source: mnist, n_neurons: 784, train_split: train, heldout_split: test}
+model: {type: energy_mps, ordering: snake_column, n_sweeps: 20,
+        states: circle}
+descent: {max_sweeps: 100}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, starts: binary, memory_tol: 0.005}
+grid:
+  betas: [0.15, 0.2, 0.25]
+  n_patterns: [1000, 2000, 4000, 6000, 8000]
+  chi_maxs: [10, 20, 40, 80, 100, 120, 140, 160, 180, 200, 400]
+  cutoffs: [1.0e-5]
+  seeds: [0, 1, 2, 3, 4]
+  checkpoint_seeds: []     # no MPS saved; notebooks rebuild one on demand

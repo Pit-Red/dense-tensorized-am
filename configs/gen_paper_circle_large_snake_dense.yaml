@@ -1,0 +1,15 @@
+# Snake copy of gen_paper_circle_large_dense.yaml: the descent visits neurons
+# in the row-wise snake order, as its MPS twin gen_paper_circle_large_snake.yaml
+# does. Submit with -n 25 -c 8 -m 2G -t 08:00:00.
+name: gen_paper_circle_large_snake_dense
+data: {source: mnist, n_neurons: 784, train_split: train, heldout_split: test}
+model: {type: dense_am, ordering: snake, states: circle}
+descent: {max_sweeps: 100}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, starts: binary, memory_tol: 0.005}
+grid:
+  betas: [0.15, 0.2, 0.25]
+  n_patterns: [1000, 2000, 4000, 6000, 8000]
+  chi_maxs: [null]
+  cutoffs: [null]
+  seeds: [0, 1, 2, 3, 4]

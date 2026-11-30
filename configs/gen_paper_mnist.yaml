@@ -1,0 +1,18 @@
+# Paper main sweep: chi as a fraction of K, cutoff fixed, 10 seeds, 2000
+# samples. Paired dense twin: gen_paper_mnist_dense.yaml (check with
+# python -m src.generative.twins). chi/K = 1 is omitted: chi = K is the exact
+# rank, so that MPS is the dense AM.
+name: gen_paper_mnist
+data: {source: mnist, n_neurons: 784, train_split: train, heldout_split: test}
+model: {type: energy_mps, ordering: snake_column, n_sweeps: 20,
+        weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.15, 0.2, 0.25]
+  n_patterns: [128, 256, 512, 1024]
+  chi_fractions: [0.01, 0.03, 0.1, 0.3]
+  cutoffs: [1.0e-5]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  checkpoint_seeds: [0]    # MPS trains reach ~0.5 GB; save one seed

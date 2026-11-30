@@ -1,0 +1,19 @@
+# Paper synthetic teacher-student sweep: K noisy copies of P = 16 hidden
+# prototypes (bit kept with p = 1/(1+exp(-2q)) = 0.73 at q = 0.5), N = 196.
+# Chosen by pilot: the dense AM memorises at K = 1024 for every beta, while
+# the prototypes stay recoverable (64 copies each). Precision/recall in
+# Hamming space; gen_proto_overlap is the generalisation metric.
+name: gen_paper_synthetic
+data: {source: synthetic, n_neurons: 196, n_clusters: 16, concentration: 0.5}
+model: {type: energy_mps, ordering: row, n_sweeps: 20,
+        weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.15, 0.2, 0.25]
+  n_patterns: [128, 256, 512, 1024]
+  chi_fractions: [0.01, 0.03, 0.1, 0.3]
+  cutoffs: [1.0e-5]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  checkpoint_seeds: [0]    # MPS trains reach ~0.5 GB; save one seed

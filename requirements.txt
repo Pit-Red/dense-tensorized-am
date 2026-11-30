@@ -1,0 +1,16 @@
+scipy
+matplotlib
+jupyter
+pyyaml
+pandas
+pytest
+tqdm
+
+# Pinned: src/metrics/entropy.py's natural-log conversion is tied to quimb
+# 1.15.0's entropy() returning base-2 (bits) and to its
+# partial_trace_to_dense_canonical API, which replaced an older API
+# An unpinned upgrade could silently change every entropy number
+# in the project. numpy and torch are pinned alongside for reproducibility.
+numpy==2.5.3
+quimb==1.15.0
+torch==2.14.0

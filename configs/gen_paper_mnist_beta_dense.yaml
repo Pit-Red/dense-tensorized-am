@@ -1,0 +1,21 @@
+# Beta sweep of the uncompressed memory at K = 1000, 4000, 8000 (appendix:
+# why beta = 0.25).
+# Same name and model as gen_paper_mnist_large_dense.yaml, so the same hash:
+# its beta 0.15, 0.2, 0.25 points are reused and only the new betas run.
+# beta = 0 is excluded: the energy is flat there and every state is a minimum.
+# On 8 cores a point takes ~2 min (K = 1000), ~16 (4000), ~45-65 (8000).
+# K = 1000 ran with -n 43 -c 2 -m 1G -t 01:00:00; K = 4000, 8000 with
+# -n 170 -c 4 -m 1G -t 04:00:00 (one point a worker).
+name: gen_paper_mnist_large_dense
+data: {source: mnist, n_neurons: 784, train_split: train, heldout_split: test}
+model: {type: dense_am, ordering: snake_column, weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5,
+          0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0]
+  n_patterns: [1000, 4000, 8000]
+  chi_maxs: [null]
+  cutoffs: [null]
+  seeds: [0, 1, 2, 3, 4]

@@ -1,0 +1,21 @@
+# Disjoint-training-set test (Kadkhodaie et al., ICLR 2024):
+# the B half of gen_paper_mnist_large_snake.yaml. Identical model, noise and seeds; data.subset
+# second stores the K train digits after A's, so A and B are disjoint and
+# sample i of both descends from the same start (src.generative.disjoint).
+# chi 800 (~100 GB per point) is the separate experiment gen_paper_mnist_large_snake_disjoint_chi800.yaml.
+#   bash cluster/slurm/submit.sh configs/gen_paper_mnist_large_snake_disjoint.yaml -n 100 -c 16 -m 2G -t 08:00:00
+name: gen_paper_mnist_large_snake_disjoint
+data: {source: mnist, n_neurons: 784, train_split: train, heldout_split: test,
+       subset: second}
+model: {type: energy_mps, ordering: snake, n_sweeps: 20,
+        weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.25]
+  n_patterns: [1000, 2000, 4000, 8000]
+  chi_maxs: [10, 20, 40, 80, 100, 120, 140, 160, 180, 200, 400]
+  cutoffs: [1.0e-5]
+  seeds: [0, 1, 2, 3, 4]
+  checkpoint_seeds: [0]    # seed 0 trains kept for energy plots

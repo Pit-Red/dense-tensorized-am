@@ -1,0 +1,15 @@
+# Fashion-MNIST copy of gen_paper_mnist_large_dense.yaml (binarised at the fashion cut, src.patterns.fashion_mnist.THRESHOLD = 0.1): only data.source and the name differ.
+# Dense twin: same data, energy, noise, order and samples; one
+# point per (beta, K, seed) of its MPS config.
+name: gen_paper_fashion_large_dense
+data: {source: fashion_mnist, n_neurons: 784, train_split: train, heldout_split: test}
+model: {type: dense_am, ordering: snake_column, weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.15, 0.2, 0.25]
+  n_patterns: [1000, 2000, 4000, 6000, 8000]
+  chi_maxs: [null]
+  cutoffs: [null]
+  seeds: [0, 1, 2, 3, 4]

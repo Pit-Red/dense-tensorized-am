@@ -1,0 +1,14 @@
+# Dense twin of gen_paper_mnist_hilbert.yaml: the descent visits neurons in
+# the Hilbert chain order, as the MPS does.
+name: gen_paper_mnist_hilbert_dense
+data: {source: mnist, n_neurons: 784, train_split: train, heldout_split: test}
+model: {type: dense_am, ordering: hilbert, weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.15, 0.2, 0.25]
+  n_patterns: [128, 256, 512, 1024]
+  chi_maxs: [null]
+  cutoffs: [null]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]

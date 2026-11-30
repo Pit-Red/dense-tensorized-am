@@ -1,0 +1,14 @@
+# Dense twin: same data, energy, noise, order and samples; one
+# point per (beta, K, seed) of its MPS config.
+name: gen_paper_synthetic_dense
+data: {source: synthetic, n_neurons: 196, n_clusters: 16, concentration: 0.5}
+model: {type: dense_am, ordering: row, weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.15, 0.2, 0.25]
+  n_patterns: [128, 256, 512, 1024]
+  chi_maxs: [null]
+  cutoffs: [null]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]

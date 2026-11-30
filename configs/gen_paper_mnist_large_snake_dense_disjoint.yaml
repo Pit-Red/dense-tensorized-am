@@ -1,0 +1,17 @@
+# Dense twin of gen_paper_mnist_large_snake_disjoint.yaml: the B half of gen_paper_mnist_large_snake_dense.yaml (disjoint-training-set
+# test). The dense AM recalls its own digits, so its A/B agreement is the
+# memorisation reference.
+#   bash cluster/slurm/submit.sh configs/gen_paper_mnist_large_snake_dense_disjoint.yaml -n 20 -c 4 -m 2G
+name: gen_paper_mnist_large_snake_dense_disjoint
+data: {source: mnist, n_neurons: 784, train_split: train, heldout_split: test,
+       subset: second}
+model: {type: dense_am, ordering: snake, weight_alpha: 0.0}
+descent: {max_sweeps: 30}
+generation: {n_samples: 2000, readout_size: 2000, readout_k: 10, tau: 0.02,
+             cluster_k_max: 20, precision_recall: true}
+grid:
+  betas: [0.25]
+  n_patterns: [1000, 2000, 4000, 8000]
+  chi_maxs: [null]
+  cutoffs: [null]
+  seeds: [0, 1, 2, 3, 4]

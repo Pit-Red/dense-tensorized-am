@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Results (may be links to cluster storage)
+results
+logs
+checkpoints/
+experiments.db
+experiments.db-wal
+experiments.db-shm
+generation.db
+generation.db-wal
+generation.db-shm
+generation.db.bak*
+generation.db.part
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+data/
+
+# Cached MPS builds and features (rebuilt on demand)
+cache/
+
+# Site-specific cluster settings
+cluster/slurm/site.sh

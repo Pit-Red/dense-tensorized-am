@@ -1,0 +1,20 @@
+# The conda environment for a container runtime (cluster/slurm/setup.sh).
+# Mirrors requirements.txt; torch is the CPU build (only
+# src/generative/features.py uses it).
+name: dtam
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - numpy==2.5.3
+      - quimb==1.15.0
+      - torch==2.14.0
+      - scipy
+      - matplotlib
+      - pyyaml
+      - pandas
+      - pytest
+      - tqdm
